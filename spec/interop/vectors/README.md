@@ -8,8 +8,8 @@ Signatures produced by other XML-DSig implementations, verified by
 | `merlin-xmldsig-twenty-three/` | Baltimore Technologies (Merlin Hughes), W3C XML-DSig interop, 2002 | `xmlsec1-1.3.12/tests/merlin-xmldsig-twenty-three/` |
 | `phaos-xmldsig-three/` | Phaos XML Toolkit, W3C XML-DSig interop, 2002 | `xmlsec1-1.3.12/tests/phaos-xmldsig-three/` |
 
-The source is the xmlsec1 1.3.12 release tarball that the vendored build pins in
-`dependencies.yml` (SHA256
+The source is the xmlsec1 1.3.12 release tarball, which the vendored build pinned in
+`dependencies.yml` when the vectors were imported (SHA256
 `24045199af12d93fe5fdbbbf7e386e823e4842071e9432e2b90ac108b889a923`). xmlsec1 is
 MIT licensed (`Copyright` in that tarball), and the vectors are the W3C
 interoperability samples it redistributes. Nothing under `spec/` ships in the gem.

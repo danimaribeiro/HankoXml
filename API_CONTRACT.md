@@ -1952,7 +1952,7 @@ delegated to a block. It is to give libxmlsec1 a key it can use without holding
 the key material:
 
 ```
-xmlSecOpenSSLAppKeyLoadEx()      # present in the linked xmlsec (1.3.12)
+xmlSecOpenSSLAppKeyLoadEx()      # present in the linked xmlsec (1.3.13)
         ↑
 OpenSSL 3 provider / PKCS#11 engine
         ↑
