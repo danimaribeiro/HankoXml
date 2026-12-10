@@ -556,13 +556,9 @@ fn build_xmlsec1(src: &Path, prefix: &Path) {
         // (CryptExportPublicKeyInfoFromBCryptKeyHandle and friends).
         args.push("--disable-mscng".into());
         args.push("--disable-mscrypto".into());
-        // xmlsec1 1.3.13 turned --enable-hardening on by default. On mingw
-        // its -fstack-protector-strong makes gcc pull in libssp.a, which the
-        // driver appends after our advapi32 and which itself needs
-        // CryptAcquireContextA, so the link fails with an undefined
-        // __imp_CryptAcquireContextA. Disabling it here builds Windows with
-        // the same flags 1.3.12 used; Linux and macOS keep the new ones.
-        args.push("--disable-hardening".into());
+        // xmlsec1 1.3.13 builds with --enable-hardening by default, and it
+        // stays on here too: emit_link_flags links mingw's libssp for the
+        // stack-protector symbols it needs.
     }
     args.push(format!("--with-openssl={}", prefix.display()));
 
@@ -799,6 +795,18 @@ fn emit_link_flags(prefix: &Path) {
         // OpenSSL's Windows build). None of these are optional the way the
         // -lm/-ldl/-lpthread they replace are -- they were undefined
         // references at link time before this was added.
+        //
+        // xmlsec1's hardening flags (-fstack-protector-strong among them)
+        // make its objects call __stack_chk_fail and friends, which mingw
+        // keeps in libssp.a. Ruby's own link flags, which rb-sys passes last,
+        // do add `-l:libssp.a`, but after advapi32, and libssp's ssp.o needs
+        // CryptAcquireContextA from advapi32: GNU ld doesn't go back to an
+        // earlier library, so the link failed with an undefined
+        // __imp_CryptAcquireContextA. Linking libssp
+        // statically here, before advapi32, resolves both in order; the later
+        // `-l:libssp.a` then has nothing left to add. Static, so the DLL
+        // doesn't depend on a libssp-0.dll the user's machine may not have.
+        println!("cargo:rustc-link-lib=static:-bundle=ssp");
         for lib in ["advapi32", "crypt32", "bcrypt", "user32", "gdi32"] {
             println!("cargo:rustc-link-lib=dylib={lib}");
         }

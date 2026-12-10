@@ -23,9 +23,9 @@ tracked separately, and is reported by `HankoXml::NativeVersion.build_versions`.
   unless enabled (HankoXml already sets `enabledReferenceUris` itself, S-04),
   encrypted-key nesting depth and PBKDF2 iterations are capped, and
   zero-length CBC padding is rejected. Its new default compiler hardening
-  flags apply to the Linux and macOS gems; the Windows gem builds xmlsec1
-  without them, as before, because mingw's stack-protector runtime does not
-  link there. A source install still links the system libraries.
+  flags apply to every platform gem, Windows included, which now links
+  mingw's `libssp` statically. A source install still links the system
+  libraries.
 
 ## [0.2.1] - 2026-11-15
 
