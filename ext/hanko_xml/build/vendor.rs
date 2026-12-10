@@ -556,6 +556,13 @@ fn build_xmlsec1(src: &Path, prefix: &Path) {
         // (CryptExportPublicKeyInfoFromBCryptKeyHandle and friends).
         args.push("--disable-mscng".into());
         args.push("--disable-mscrypto".into());
+        // xmlsec1 1.3.13 turned --enable-hardening on by default. On mingw
+        // its -fstack-protector-strong makes gcc pull in libssp.a, which the
+        // driver appends after our advapi32 and which itself needs
+        // CryptAcquireContextA, so the link fails with an undefined
+        // __imp_CryptAcquireContextA. Disabling it here builds Windows with
+        // the same flags 1.3.12 used; Linux and macOS keep the new ones.
+        args.push("--disable-hardening".into());
     }
     args.push(format!("--with-openssl={}", prefix.display()));
 

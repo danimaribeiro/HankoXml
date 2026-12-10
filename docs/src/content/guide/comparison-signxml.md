@@ -143,7 +143,7 @@ Not “pass every merlin file under `Policy.strict`.” That would force XPath/X
 
 ### Where HankoXml stands (#62)
 
-`spec/interop/` vendors merlin-xmldsig-twenty-three and phaos-xmldsig-three from the pinned xmlsec1 1.3.12 tarball and pins every vector's outcome under `Policy.interop`, next to xmlsec's own expectation:
+`spec/interop/` vendors merlin-xmldsig-twenty-three and phaos-xmldsig-three from the xmlsec1 1.3.12 release tarball and pins every vector's outcome under `Policy.interop`, next to xmlsec's own expectation:
 
 - **Valid (29 of 44):** merlin enveloped/enveloping DSA and RSA (keys from `<KeyValue>`), phaos DSA and RSA enveloped/enveloping (through a CA `store:` and against the pinned leaf certificate), the 11 phaos signatures over a `<Manifest>` (Manifest references are not resolved, #75, so the Manifest element is what is signed), and the 10 detached or external signatures, whose data is served through `referenced_documents:` (#74).
 - **Refused by policy, by design:** HMAC (7; there is no HMAC key API), RetrievalMethod (3), XPath transform (1), more than 8 references (1).
@@ -239,7 +239,7 @@ SignXML’s default allowlist includes RSA-PSS (MGF1) and SHA-3. EU XAdES profil
 
 1. `:rsa_pss_sha256` (and SHA-384/512), SHA-3 digests, and ECDSA-SHA3 are first-class `Algorithms` entries.
 2. They stay **out** of `Policy.strict` until opted in (`Policy.xades` or `Policy.strict.with(signature_methods: …)`), same pattern as `legacy_sha1`.
-3. libxmlsec1 1.3 implements these URIs (vendored xmlsec 1.3.12 / platform gems). xmlsec 1.2 does not; signing then fails closed. Specs that exercise crypto skip unless `NativeVersion.build_versions[:xmlsec] >= 1.3`.
+3. libxmlsec1 1.3 implements these URIs (vendored xmlsec 1.3.13 / platform gems). xmlsec 1.2 does not; signing then fails closed. Specs that exercise crypto skip unless `NativeVersion.build_versions[:xmlsec] >= 1.3`.
 
 ### Phase 3 — InclusiveNamespaces (done)
 
