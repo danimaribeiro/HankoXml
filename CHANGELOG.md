@@ -8,6 +8,11 @@ tracked separately, and is reported by `HankoXml::NativeVersion.build_versions`.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-10
+
+0.2.1 was tagged but never published to RubyGems, so this is the first release
+on RubyGems since 0.2.0 and carries 0.2.1's changes (below) as well.
+
 ### Security
 
 - **#206:** The platform gems vendor xmlsec1 1.3.13 (was 1.3.12) and OpenSSL
@@ -15,10 +20,13 @@ tracked separately, and is reported by `HankoXml::NativeVersion.build_versions`.
   fixing CVE-2026-35190, CVE-2026-84785, CVE-2026-84786, CVE-2026-88822,
   CVE-2026-88823, CVE-2026-95691, CVE-2026-95692, CVE-2026-107493,
   CVE-2026-107494, CVE-2026-107496, CVE-2026-120666, CVE-2026-121482 and
-  CVE-2026-124709. Most are in TLS, QUIC, DANE, CMS and AES-SIV/GCM-SIV,
-  which HankoXml does not use; CVE-2026-107493 (`PEM_X509_INFO_read_bio_ex()`)
-  and CVE-2026-121482 (CRL distribution points in X.509 verification) are in
-  areas closer to certificate loading and chain checks. xmlsec1 1.3.13
+  CVE-2026-124709. None is reachable through HankoXml, so there is no
+  HankoXml advisory: most are in TLS, QUIC, DANE, CMS and AES-SIV/GCM-SIV,
+  which HankoXml does not use. CVE-2026-107493 is in
+  `PEM_X509_INFO_read_bio_ex()`, which neither HankoXml nor xmlsec1 calls.
+  CVE-2026-121482 needs CRL checking (`X509_V_FLAG_CRL_CHECK`) during CMS or
+  PKCS#7 verification; xmlsec1 clears that flag and checks CRLs itself, and
+  HankoXml does no CMS or PKCS#7 verification. xmlsec1 1.3.13
   hardens defaults: reference and transform URIs are limited to same-document
   unless enabled (HankoXml already sets `enabledReferenceUris` itself, S-04),
   encrypted-key nesting depth and PBKDF2 iterations are capped, and
