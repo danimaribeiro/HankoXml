@@ -4,8 +4,8 @@ The precompiled platform gems for `hanko_xml` statically vendor these upstream
 libraries from `dependencies.yml`:
 
 - libxml2 2.15.4 — MIT
-- xmlsec1 1.3.12 — MIT
-- OpenSSL 3.5.9 — Apache-2.0
+- xmlsec1 1.3.13 — MIT
+- OpenSSL 3.5.10 — Apache-2.0
 
 The source gem normally links system libraries instead of redistributing these
 copies, but the platform gems ship the vendored code and therefore ship the
@@ -42,9 +42,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## xmlsec1 1.3.12
+## xmlsec1 1.3.13
 
-Source: `lsh123/xmlsec`, tag `1.3.12`, file `Copyright`
+Source: `lsh123/xmlsec`, tag `1.3.13`, file `Copyright`
 
 ```text
 ------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FIT-
-NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
 ALEKSEY SANIN BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CON-
 NECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
@@ -98,7 +98,7 @@ as the requirements of MPL are fulfilled for such portions.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FIT-
-NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
 ALEKSEY SANIN BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CON-
 NECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
@@ -130,7 +130,7 @@ all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FIT-
-NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
 ALEKSEY SANIN BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CON-
 NECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
@@ -160,7 +160,7 @@ all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FIT-
-NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+NESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
 ALEKSEY SANIN BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CON-
 NECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
@@ -189,15 +189,15 @@ http://www.aleksey.com/pipermail/xmlsec/2003/005581.html
 http://www.aleksey.com/pipermail/xmlsec/2006/007410.html
 ```
 
-The `1.3.12` release also includes a top-level `COPYING` file containing:
+The `1.3.13` release also includes a top-level `COPYING` file containing:
 
 ```text
-See Copyright file for information about the copyright
+See the Copyright file for copyright information.
 ```
 
-## OpenSSL 3.5.9
+## OpenSSL 3.5.10
 
-Source: `openssl/openssl`, tag `openssl-3.5.9`, file `LICENSE.txt`
+Source: `openssl/openssl`, tag `openssl-3.5.10`, file `LICENSE.txt`
 
 ```text
                                  Apache License
@@ -378,7 +378,7 @@ Source: `openssl/openssl`, tag `openssl-3.5.9`, file `LICENSE.txt`
    END OF TERMS AND CONDITIONS
 ```
 
-At the pinned `openssl-3.5.9` ref, the upstream repository does not include a
+At the pinned `openssl-3.5.10` ref, the upstream repository does not include a
 top-level `NOTICE` file. It does include `ACKNOWLEDGEMENTS.md`; the block
 below reproduces that upstream Markdown file verbatim as shipped:
 
